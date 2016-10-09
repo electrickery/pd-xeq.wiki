@@ -1,4 +1,4 @@
-In Makefile.common, line 107, the "generic rule for control externals" specifies the link receipy for each executable. The '$<' at the and attached the source file, which somehow resulted in multiple definition of the functions.
+In Makefile.common, line 107, the "generic rule for control externals" specifies the link receipy for each executable. The '$<' at the end attached the source file, which somehow resulted in multiple definition of the functions.
 
 Other issues:
 * fix PD_DIR
