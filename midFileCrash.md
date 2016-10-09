@@ -1,0 +1,53 @@
+This is the minimal test patch:
+
+    [mfread mf/kanon.mid -track(
+     |
+    [xeq x]
+
+
+This is the trace:
+
+    `65535 extra bytes of midifile header -- skipped`
+    ``mf/kanon.mid' is not a valid midifile`
+    `*** Error in `./pd': double free or corruption (!prev): 0x00000000024f5a60 ***`
+    `======= Backtrace: =========`
+    `/lib/x86_64-linux-gnu/libc.so.6(+0x77725)[0x7f83ac517725]`
+    `/lib/x86_64-linux-gnu/libc.so.6(+0x7ff4a)[0x7f83ac51ff4a]`
+    `/lib/x86_64-linux-gnu/libc.so.6(cfree+0x4c)[0x7f83ac523abc]`
+    `/lib/x86_64-linux-gnu/libc.so.6(fclose+0x103)[0x7f83ac50d313]`
+    `/home/fjkraan/pd-externals/xeq/xeq.pd_linux(mifi_read_end+0x12)[0x7f83a8f96672]`
+    `/home/fjkraan/pd-externals/xeq/xeq.pd_linux(mfbb_read+0x1cd)[0x7f83a8f99ca2]`
+    `/home/fjkraan/pd-externals/xeq/xeq.pd_linux(+0x8cd7)[0x7f83a8f8bcd7]`
+    `./pd(outlet_anything+0x4a)[0x4777fa]`
+    ...
+
+
+The double free is probably caused because the .mid file is considered 
+invalid and the file pointers are freed multiple times (in bifi.c and mifi.c). 
+Removing the mifi.c:337; bifi_free(bp) results changes the crash in a 
+"Segmentation fault (core dumped)".
+
+Call tree:
+
+    xeq_mfread
+      mfbb_read
+        squtt_make
+        mfbb_make_stream
+        mifi_read_start
+        mfbb_read_pass1
+        mifi_read_restart
+        mfbb_read_pass2
+        squmpi_sort
+        mfbb_merge_tracks
+        sq_fold_time
+        mifi_read_end
+          mifi_stream_free
+        mifi_stream_free
+      xeq_rewind
+        xeqit_rewind
+        xeqit_rewind
+      hyphen_forallfriends
+        dict_forall
+
+In mfbb.c:mfbb_read():484 mifi_read_end and mifi_stream_free is called. 
+mifi_read_end also calls mifi_stream_free
