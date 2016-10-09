@@ -51,3 +51,5 @@ Call tree:
 
 In mfbb.c:mfbb_read():484 mifi_read_end and mifi_stream_free is called. 
 mifi_read_end also calls mifi_stream_free
+
+Found the code defined a struct for the midi file header in one part (midi.c) and treat it as a char* buffer in another part (bifi.c) to copy some bytes to it using fread(). This will not work. The midi file functionality is seriously broken here.
