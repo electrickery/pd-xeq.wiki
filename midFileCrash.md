@@ -34,20 +34,43 @@ Call tree:
         squtt_make
         mfbb_make_stream
         mifi_read_start
+          bifi_new
+          bifi_read_start      (read header)
+          bifi_error_report
+          mifi_fix_header *
+          bifi_swap4
+          mifi_stream_reset
+          mifi_stream_new
+          mifi_stream_free
         mfbb_read_pass1
+          mifi_read_analyse
+            mifi_read_event
+            squax_add
+            mifi_printmeta
         mifi_read_restart
+          mifi_stream_reset
+            sq_msecs2ticks
         mfbb_read_pass2
+          mifi_read_doit
+            squiter_seekhook
+            squiter_setevehook
+            squiter_settimhook
+            squiter_settarhook
+            mifi_read_event
         squmpi_sort
         mfbb_merge_tracks
         sq_fold_time
+          squiter_seekhook
+          squiter_gettimhook
+          squiter_settimhook
+          sq_ticks2msecs
         mifi_read_end
           mifi_stream_free
-        mifi_stream_free
       xeq_rewind
-        xeqit_rewind
         xeqit_rewind
       hyphen_forallfriends
         dict_forall
+
 
 In mfbb.c:mfbb_read():484 mifi_read_end and mifi_stream_free is called. 
 mifi_read_end also calls mifi_stream_free
