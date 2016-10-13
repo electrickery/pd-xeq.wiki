@@ -45,6 +45,12 @@ Call tree:
         mfbb_read_pass1
           mifi_read_analyse
             mifi_read_event
+              mifi_read_start_track
+                mifi_fix_track_header *
+                bifi_swap4
+              mifi_readvarlen
+              mifi_getbyte
+                mifi_earlyeof
             squax_add
             mifi_printmeta
         mifi_read_restart
@@ -76,3 +82,5 @@ In mfbb.c:mfbb_read():484 mifi_read_end and mifi_stream_free is called.
 mifi_read_end also calls mifi_stream_free
 
 Found the code defined a struct for the midi file header in one part (midi.c) and treat it as a char* buffer in another part (bifi.c) to copy some bytes to it using fread(). This will not work. The midi file functionality is seriously broken here.
+
+To keep the original code in tact as much as possible, two fix-functions were added which convert the file fragment buffer to the intended struct. This fixes reading the file header struct and all track structs. The mid file writing is untouched, and will produce invalid mid files if any. Fixing this can wait until the xeq suite overall working and is worth it.
