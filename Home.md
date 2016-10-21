@@ -6,4 +6,6 @@ For now misused as a public scratchpad for fixing the issues:
 
 * [Crash on loading mid file](midFileReadCrash) _fixed!_
 
-* [Crash in instantiating xeq_polyparse](xeq_polyparse-crash)
+* [Crash on instantiating xeq_polyparse](xeq_polyparse-crash)
+
+* [Crash on instantiating xeq_data](xeq_data-instantiation-crash)
