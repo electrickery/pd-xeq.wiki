@@ -1,0 +1,1 @@
+On instantiation, xeq_data crashed. While adding printf's it stopped. A good example of a Heisenbug or maybe unexpected compiler optimization.
