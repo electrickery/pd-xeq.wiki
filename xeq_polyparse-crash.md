@@ -35,7 +35,7 @@ This is the call graph:
 		  xeqlocator_hide
 	    xeq_derived_hostify
 	      hyphen_multiderive
-		hyphen_basetable_init  <<> it segfaults here when tablesize > 1
+		hyphen_basetable_init  <<<< it segfaults here when tablesize > 1
 	      hyphen_initialize
 		dict_value
 		dict_key
