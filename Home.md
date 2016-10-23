@@ -1,6 +1,6 @@
 Welcome to the pd-xeq wiki!
 
-Investigation is far from complete, but the fixing moved from the experimental branch to the master branch.
+Investigation is far from complete, but the fixing moved from the experimentalReconstruction branch to the master branch.
 
 For now misused as a public scratchpad for fixing the issues:
 
