@@ -12,4 +12,4 @@ For now misused as a public scratchpad for fixing the issues:
 
 * [Crash on instantiating xeq_data](xeq_data-instantiation-crash) _heisenbug?_
 
-* [mfwrite fails](mfwrite-behaviour-questionable)
+* [mfwrite fails](mfwrite-behaviour-questionable) _fixed!_
